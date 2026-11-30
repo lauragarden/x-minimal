@@ -14,11 +14,12 @@
 [data-xchat-root]:not(#rx) :is(.font-chirp, input, textarea, button) {
   font-family: inherit !important;
 }
+/* Your messages' tint: X's own well gray, a step off the ground. */
 [data-xchat-root]:not(#rx)[data-theme='dark'] {
-  --chat-accent: 0 0% 17% !important;
+  --chat-accent: 200 7% 20% !important;
 }
 [data-xchat-root]:not(#rx)[data-theme='light'] {
-  --chat-accent: 60 4% 90% !important;
+  --chat-accent: 192 18% 95% !important;
 }
 
 /* ── Shell: two panes, one hairline between ── */
@@ -647,13 +648,10 @@
 :not(#rx) [role='dialog'] .justify-center > .flex-col.items-center > .text-body.font-normal {
   text-transform: var(--rx-case, lowercase);
 }
-/* X's blue inside chat (unread times and dots, links in system lines) is
- * ink, like the accent everywhere else. The verified check has its own token. */
-[data-xchat-root]:not(#rx)[data-theme='dark'] {
-  --color-blue-500: 45 9% 92% !important;
-}
-[data-xchat-root]:not(#rx)[data-theme='light'] {
-  --color-blue-500: 0 0% 9% !important;
+/* X's blue inside chat (unread times and dots, links in system lines) stays
+ * X's blue, as the accent does everywhere else. */
+[data-xchat-root]:not(#rx) {
+  --color-blue-500: 204 88% 53% !important;
 }
 /* A pinned conversation (Grok Bot, or one you pinned) is a row like the rest:
  * the same 32px face and no gray slab behind it. */
@@ -804,9 +802,9 @@
 :not(#rx) [data-testid^='message-text'] a,
 :not(#rx) [data-testid^='message-text'] a * ,
 :not(#rx) [data-dm-message-row] a[href]:not(:has(img)) {
-  color: var(--rx-ink) !important;
+  color: var(--rx-link) !important;
   text-decoration: underline !important;
-  text-decoration-color: var(--rx-line-2) !important;
+  text-decoration-color: color-mix(in srgb, var(--rx-link) 35%, transparent) !important;
   text-underline-offset: 3px;
 }
 

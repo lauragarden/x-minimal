@@ -212,7 +212,7 @@ export function mountUi(d: Deps): Ui {
     items.innerHTML = all
       .map((n) => {
         const on = n.path === current;
-        return `<a href="${esc(n.path)}" data-go="${esc(n.path)}" class="${on ? 'on' : ''}">${n.label}${n.count ? `<span class="n">${esc(n.count)}</span>` : ''}</a>`;   // counts are read off X's page
+        return `<a href="${esc(n.path)}" data-go="${esc(n.path)}" class="${on ? 'on' : ''}"><span class="w">${n.label}</span>${n.count ? `<span class="n">${esc(n.count)}</span>` : ''}</a>`;   // counts are read off X's page
       })
       .join('');
   }
@@ -587,11 +587,13 @@ kbd { font: inherit; color: var(--rx-ink-3); }
 @media (max-width: 999px) { .rail { display: none; } }
 .rail a { display: flex; justify-content: space-between; align-items: baseline; transition: color var(--rx-fast) var(--rx-ease); }
 .rail a:hover, .rail a.on { color: var(--rx-ink); }
-/* The dot: bottom on the baseline, lifted so its middle is 0.31em up (where every x–minimal dot sits;
- * see the liked dot in classic.css). It takes no room: the margins put it 14px left of the word. */
 .rail a.on { justify-content: flex-start; }
 .rail a.on .n { margin-inline-start: auto; }
-.rail a.on::before { content: ''; flex: none; align-self: baseline; margin-inline: -14px 10px; transform: translateY(calc(2px - 0.31em)); width: 4px; height: 4px; border-radius: 50%; background: var(--rx-ink); }
+/* The current page is circled with the design kit's hand-drawn ring (ScribbleRing), in X's blue, drawn
+ * loosely around the word. It takes no room: nothing in the list moves. */
+.rail a .w { position: relative; }
+.rail a.on .w::before { content: ''; position: absolute; inset: -7px -11px -6px -11px; rotate: -2deg; background: var(--rx-accent); opacity: .8; -webkit-mask: var(--rx-ring) center / 100% 100% no-repeat; mask: var(--rx-ring) center / 100% 100% no-repeat; animation: rx-ring .2s ease-out both; pointer-events: none; }
+@keyframes rx-ring { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .rail .n { color: var(--rx-ink); font-variant-numeric: tabular-nums; }
 .rail .mark { justify-content: flex-start; gap: 10px; align-items: center; margin-bottom: 30px; color: var(--rx-ink); height: 29px; }
 .rail .mark .x { width: 19px; height: 19px; fill: currentColor; flex: none; }

@@ -52,10 +52,14 @@ html[data-rx-app='next'] main [role='tablist'] > [role='tab'][aria-selected='tru
   font-weight: 500 !important;
 }
 
+/* The current tab's mark: the kit's pen scribble in X's blue. */
 html[data-rx-app='next'] main [role='tablist'] > [role='presentation'] {
-  height: 1px !important;
+  height: 6px !important;
   border-radius: 0 !important;
-  background: var(--rx-ink) !important;
+  background: var(--rx-accent) !important;
+  -webkit-mask: var(--rx-scribble) center / 100% 100% no-repeat;
+  mask: var(--rx-scribble) center / 100% 100% no-repeat;
+  animation: rx-draw 0.26s ease-out both;
 }
 
 html[data-rx-app='next'] :is(button, a)[data-slot='xds-button']:not([aria-label]),
@@ -263,16 +267,7 @@ article button[aria-label='More'][data-slot='xds-menu-trigger'][aria-expanded='t
 [role='group']:has(> [data-engagement-action]) > .flex.shrink-0 {
   gap: 22px;
 }
-[data-engagement-action='reply'] { --rx-label: 'reply'; }
-[data-engagement-action='retweet'] { --rx-label: 'repost'; }
-[data-engagement-action='retweet'] [aria-pressed='true'] { --rx-label: 'reposted'; }
-[data-engagement-action='like'] { --rx-label: 'like'; }
-[data-engagement-action='like'] [aria-pressed='true'] { --rx-label: 'liked'; }
-[data-engagement-action='bookmark'] { --rx-label: 'save'; }
-[data-engagement-action='bookmark'] [aria-pressed='true'] { --rx-label: 'saved'; }
-[data-engagement-action='share'] { --rx-label: 'share'; }
-html[data-rx-keep] [data-engagement-action='bookmark'] { --rx-label: 'keep'; }
-html[data-rx-keep] [data-engagement-action='bookmark'] [aria-pressed='true'] { --rx-label: 'kept'; }
+/* X's icons, with the count beside each. */
 .x-engagement-button {
   color: var(--rx-ink-3) !important;
   border-radius: 3px;
@@ -286,6 +281,16 @@ article .x-engagement-button[aria-pressed='true'],
 article .x-engagement-button[aria-expanded='true'] {
   color: var(--rx-ink) !important;
 }
+/* Under the pointer, each action takes its color on X. */
+:is([data-engagement-action='reply'], [data-engagement-action='bookmark'], [data-engagement-action='share']) .x-engagement-button:hover {
+  color: var(--rx-accent) !important;
+}
+[data-engagement-action='retweet'] .x-engagement-button:hover {
+  color: var(--rx-repost) !important;
+}
+[data-engagement-action='like'] .x-engagement-button:hover {
+  color: var(--rx-like) !important;
+}
 .x-engagement-pill {
   height: auto !important;
   padding: 0 !important;
@@ -293,35 +298,42 @@ article .x-engagement-button[aria-expanded='true'] {
   font-size: var(--rx-meta);
   line-height: 18px;
   letter-spacing: 0;
-  isolation: auto;
+  position: relative;
+  isolation: isolate;
 }
 .x-engagement-pill > svg {
-  display: none !important;
+  width: 17px !important;
+  height: 17px !important;
 }
-.x-engagement-pill::before {
-  content: var(--rx-label) !important;
-  position: static !important;
-  inset: auto !important;
-  opacity: 1 !important;
-  scale: none !important;
-  background: none !important;
-  z-index: auto !important;
-  border-radius: 0 !important;
-  transition: none !important;
-}
-[aria-pressed='true'] > .x-engagement-pill::after,
-[aria-pressed='true'] .x-engagement-pill::after {
+/* Your likes and saves: a highlighter stroke behind the icon and count, in
+ * the action's own color (the kit's InkMark). It draws in only when you have
+ * just pressed it (data-rx-popnow), never as posts load. */
+:is([data-engagement-action='like'], [data-engagement-action='bookmark']) [aria-pressed='true'] .x-engagement-pill::after {
   content: '';
-  order: -1;
-  width: 5px;
-  height: 5px;
-  margin-inline-end: 6px;
-  border-radius: 50%;
-  background: var(--rx-accent);
+  position: absolute;
+  inset: -2px -6px -2px -5px;
+  rotate: -1.5deg;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--rx-like) var(--rx-ink-strength), transparent);
+  -webkit-mask: var(--rx-ink-mark) center / 100% 100% no-repeat;
+  mask: var(--rx-ink-mark) center / 100% 100% no-repeat;
+  pointer-events: none;
 }
-[data-engagement-action='retweet'] [aria-pressed='true'] .x-engagement-pill::after,
-html:not([data-rx-keep]) [data-engagement-action='bookmark'] [aria-pressed='true'] .x-engagement-pill::after {
-  background: var(--rx-ink);
+/* Your own likes, reposts and saves in X's colors. */
+[data-engagement-action='like'] .x-engagement-button[aria-pressed='true'] {
+  color: var(--rx-like) !important;
+}
+[data-engagement-action='retweet'] .x-engagement-button[aria-pressed='true'] {
+  color: var(--rx-repost) !important;
+}
+[data-engagement-action='bookmark'] .x-engagement-button[aria-pressed='true'] {
+  color: var(--rx-accent) !important;
+}
+[data-engagement-action='bookmark'] [aria-pressed='true'] .x-engagement-pill::after {
+  background-color: color-mix(in srgb, var(--rx-accent) var(--rx-ink-strength), transparent);
+}
+[data-rx-popnow] [aria-pressed='true'] .x-engagement-pill::after {
+  animation: rx-draw 0.45s ease-out both;
 }
 .x-engagement-pill .tabular-nums {
   padding-inline-start: 5px !important;
@@ -371,21 +383,15 @@ html[data-rx-face='mono'] [data-rx-focal] [dir='auto'].whitespace-pre-wrap {
   border-top: 1px solid var(--rx-line);
 }
 [data-rx-focal] .x-engagement-pill {
-  flex-direction: row-reverse;
   font-size: 12px;
 }
 [data-rx-focal] .x-engagement-button {
   color: var(--rx-ink-2) !important;
 }
 [data-rx-focal] .x-engagement-pill .tabular-nums {
-  padding-inline: 0 6px !important;
+  padding-inline: 5px 0 !important;
   color: var(--rx-ink) !important;
 }
-[data-rx-focal] [data-engagement-action='reply'] { --rx-label: 'replies'; }
-[data-rx-focal] [data-engagement-action='retweet'] { --rx-label: 'reposts'; }
-[data-rx-focal] [data-engagement-action='like'] { --rx-label: 'likes'; }
-[data-rx-focal] [data-engagement-action='bookmark'] { --rx-label: 'saves'; }
-html[data-rx-keep] [data-rx-focal] [data-engagement-action='bookmark'] { --rx-label: 'keeps'; }
 main h1.text-headline1 {
   font-family: var(--rx-sans) !important;
   font-weight: 650 !important;
@@ -471,14 +477,8 @@ html[data-rx-route='notifications'][data-rx-avatars='mono'] main section .x-avat
 html[data-rx-route='notifications'] main section svg[data-icon] {
   transform: scale(0.8);
 }
-[aria-pressed='true'] .x-engagement-pill::after {
-  animation: rx-pop 0.34s var(--rx-ease);
-}
 .x-engagement-pill .tabular-nums {
   padding-inline-start: 4px !important;
-}
-[data-rx-focal] .x-engagement-pill .tabular-nums {
-  padding-inline: 0 5px !important;
 }
 html[data-rx-app='next'] article[data-rx-pinned] > .text-subtext2.text-secondary:first-child {
   display: none !important;
@@ -612,18 +612,12 @@ article [data-rx-meta-row] > div:has(> a) > span {
 html:not(#rx) article .x-middot-group span[aria-label='Verified account'] {
   align-self: center !important;
 }
-/* "share" is a flex button among inline ones and landed 1px above them. */
-html:not(#rx) article button[data-engagement-action='share'].x-engagement-button {
-  position: relative;
-  top: 1px;
-}
 html:not(#rx) article .x-middot-group span.shrink-0 > div.shrink-0 {
   align-self: center !important;
 }
-/* The word and its count share one baseline: X centers two boxes of
- * different line heights, which dropped the number half a pixel and more. */
+/* Icon and count on one center line. */
 html:not(#rx) article .x-engagement-pill {
-  align-items: baseline !important;
+  align-items: center !important;
 }
 html:not(#rx) article .x-engagement-pill :is(span, .x-animated-count-visual) {
   line-height: 18px !important;

@@ -18,47 +18,58 @@
 html:not(#rx)[data-theme='light'],
 html:not(#rx) [data-theme='light'],
 html:not(#rx) .light-theme {
-  /* Light: a pure white ground. What keeps it from looking like two
-   * palettes is that every gray on it (hairlines, wells, secondary text)
-   * comes from one slightly warm family, with X's cool blue-grays pointed
-   * at it in classic.css. Nothing changes color under the pointer. */
+  /* Light: X's own colors. White ground, X's near-black ink, its
+   * blue-grays for secondary text and hairlines, and its blue, pink and
+   * green for the accent, a like and a repost. */
   --rx-bg: #ffffff;
   --rx-surface: #ffffff;
-  --rx-surface-2: #f2f2ef;
-  --rx-ink: #151514;
-  --rx-ink-2: #62615c;
-  --rx-ink-3: #8a8983;
-  --rx-line: #e9e8e4;
-  --rx-line-2: #d9d8d3;
-  --rx-hover: rgba(21, 21, 20, 0.045);
+  --rx-surface-2: #f7f9f9;
+  --rx-ink: #0f1419;
+  --rx-ink-2: #536471;
+  --rx-ink-3: #657786;
+  --rx-line: #eff3f4;
+  --rx-line-2: #cfd9de;
+  --rx-hover: rgba(15, 20, 25, 0.03);
   --rx-hover-faint: transparent;
-  --rx-accent: #f2541b;
-  /* A highlighter, for search matches. */
-  --rx-mark: #ffe94a;
-  --rx-select: #ffe94a;
+  --rx-accent: #1d9bf0;
+  --rx-link: #1d9bf0;
+  --rx-like: #f91880;
+  --rx-repost: #00ba7c;
+  --rx-danger: #f4212e;
+  /* Search matches and selected text: a highlighter in X's blue. */
+  --rx-mark: rgba(29, 155, 240, 0.18);
+  --rx-select: rgba(29, 155, 240, 0.22);
   --rx-mark-ink: var(--rx-ink);
-  --rx-shadow: 0 18px 50px rgba(17, 17, 17, 0.12), 0 2px 8px rgba(17, 17, 17, 0.05);
+  /* How strong the highlighter behind your likes and saves is. */
+  --rx-ink-strength: 22%;
+  --rx-shadow: 0 18px 50px rgba(101, 119, 134, 0.16), 0 0 3px rgba(101, 119, 134, 0.14);
   color-scheme: light;
 }
 
 html:not(#rx)[data-theme='dark'],
 html:not(#rx) [data-theme='dark'],
 html:not(#rx) .dark-theme {
-  --rx-bg: #0d0d0d;
-  --rx-surface: #151515;
-  --rx-surface-2: #1c1c1c;
-  --rx-ink: #ecebe8;
-  --rx-ink-2: #9a9a96;
-  --rx-ink-3: #74746f;
-  --rx-line: #222222;
-  --rx-line-2: #333333;
-  --rx-hover: rgba(255, 255, 255, 0.04);
-  --rx-hover-faint: rgba(255, 255, 255, 0.022);
-  --rx-accent: #ff6b3d;
-  --rx-mark: transparent;
-  --rx-select: rgba(242, 217, 92, 0.34);
-  --rx-mark-ink: #f2d95c;
-  --rx-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  /* Dark: X's lights-out black with its own grays and hairlines. */
+  --rx-bg: #000000;
+  --rx-surface: #000000;
+  --rx-surface-2: #16181c;
+  --rx-ink: #e7e9ea;
+  --rx-ink-2: #8b98a5;
+  --rx-ink-3: #71767b;
+  --rx-line: #2f3336;
+  --rx-line-2: #3e4144;
+  --rx-hover: rgba(231, 233, 234, 0.03);
+  --rx-hover-faint: rgba(231, 233, 234, 0.018);
+  --rx-accent: #1d9bf0;
+  --rx-link: #1d9bf0;
+  --rx-like: #f91880;
+  --rx-repost: #00ba7c;
+  --rx-danger: #f4212e;
+  --rx-mark: rgba(29, 155, 240, 0.26);
+  --rx-select: rgba(29, 155, 240, 0.34);
+  --rx-mark-ink: var(--rx-ink);
+  --rx-ink-strength: 34%;
+  --rx-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
   color-scheme: dark;
 }
 
@@ -86,11 +97,11 @@ html[data-rx]:not(#rx) .dark-theme {
   --x-fg-secondary: var(--rx-ink-2);
   --x-fg-tertiary: var(--rx-ink-3);
   --x-fg-inverted: var(--rx-bg);
-  --x-fg-brand: var(--rx-ink);
-  --x-fg-on-brand: var(--rx-bg);
+  --x-fg-brand: var(--rx-accent);
+  --x-fg-on-brand: #ffffff;
   --x-fg-subscribe: var(--rx-ink);
-  --x-brand-subtle: var(--rx-hover);
-  --x-brand-wash: color-mix(in srgb, var(--rx-ink) 30%, transparent);
+  --x-brand-subtle: color-mix(in srgb, var(--rx-accent) 10%, transparent);
+  --x-brand-wash: color-mix(in srgb, var(--rx-accent) 30%, transparent);
 
   --x-border-normal: var(--rx-line);
   --x-border-divider: var(--rx-line);
@@ -101,9 +112,9 @@ html[data-rx]:not(#rx) .dark-theme {
   --x-btn-primary: var(--rx-ink);
   --x-btn-primary-hover: color-mix(in srgb, var(--rx-ink) 86%, var(--rx-bg));
   --x-btn-primary-pressed: color-mix(in srgb, var(--rx-ink) 74%, var(--rx-bg));
-  --x-btn-brand: var(--rx-ink);
-  --x-btn-brand-hover: color-mix(in srgb, var(--rx-ink) 86%, var(--rx-bg));
-  --x-btn-brand-pressed: color-mix(in srgb, var(--rx-ink) 74%, var(--rx-bg));
+  --x-btn-brand: var(--rx-accent);
+  --x-btn-brand-hover: color-mix(in srgb, var(--rx-accent) 88%, var(--rx-ink));
+  --x-btn-brand-pressed: color-mix(in srgb, var(--rx-accent) 76%, var(--rx-ink));
   --x-btn-secondary: var(--rx-surface-2);
   --x-btn-tertiary: var(--rx-hover);
   --x-btn-ghost-hover: var(--rx-hover);
@@ -111,17 +122,16 @@ html[data-rx]:not(#rx) .dark-theme {
 
   --x-hover-subtle: var(--rx-hover);
   --x-hover-faint: var(--rx-hover-faint);
-  --x-ring: var(--rx-ink-2);
+  --x-ring: var(--rx-accent);
   --x-tooltip-bg: var(--rx-ink);
   --x-tooltip-fg: var(--rx-bg);
   --x-shadow-popup: var(--rx-shadow);
   --x-segmented-control-thumb: var(--rx-surface);
 
-  /* Color leaves the chrome: repost green and link blue become ink, the like
-   * becomes the one accent. Media keeps every color it has. */
-  --x-blue-500: var(--rx-ink-2);
-  --x-green-500: var(--rx-ink);
-  --x-magenta-500: var(--rx-accent);
+  /* X's own colors stay: link blue, repost green, like pink. */
+  --x-blue-500: var(--rx-accent);
+  --x-green-500: var(--rx-repost);
+  --x-magenta-500: var(--rx-like);
   --rx-map-end: 1;
   /* @rx-map-end */
 }
@@ -150,6 +160,15 @@ html {
   --rx-sys: var(--rx-sans);
   --rx-meta: 13px;
   --rx-rail: 13.5px;
+  /* Hand-drawn marks from Laura's design kit, as masks (paint them with
+   * background-color, so they take any color):
+   *   scribble: a loose pen underline with a short return stroke (tabs)
+   *   ring: a loose hand-drawn circle that overlaps where it closes, like the
+   *     kit's ScribbleRing (the rail's current page)
+   *   ink: a chisel highlighter stroke with wavy edges (your likes, saves) */
+  --rx-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1.5 4.4C17 3 35 4.1 52 3.5S83 2.8 98.5 3.8M95 6.2C72 6.8 47 6.3 24 6.8' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --rx-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M70 5.5C88 6.5 97.5 13 96 21.5 94.2 31 72 37.2 48 36.2 22 35.2 4.2 29 4.5 19.8 4.8 10 25 4 51 4.2 67 4.3 80 6.4 87 10' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --rx-ink-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M5 9.4C2.6 9.9 1.4 11.6 1.9 14 2.4 16.5 4 18.3 6.6 18.6 20 19.8 34 18.2 48 19.1S77 18.4 91 19.5C94.6 19.8 97.5 18 98.1 14.7 98.7 11.3 97 8.6 93.4 7.8 79 6.3 64 8.2 50 7.3S20 8.1 5 9.4Z'/%3E%3C/svg%3E");
   /* One motion curve and one material, used everywhere. */
   --rx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* One motion: every hover and color change is fast, every arrival or
@@ -646,18 +665,16 @@ html:not(#rx) :is([role='menu'], [data-rx-popover], [data-testid='HoverCard'] > 
  * @mentions: people, so medium weight and no underline until hover
  * #hashtags: metadata, so gray */
 html:not(#rx) :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co'] {
-  /* The post's own ink with a hairline under it: a link is found by its
-   * line, not by being grayer than the words around it (gray links were
-   * hard to pick out, on paper most of all). */
-  color: var(--rx-ink) !important;
+  /* X's link blue, with a faint hairline under it that firms up on hover. */
+  color: var(--rx-link) !important;
   text-decoration: underline !important;
   text-decoration-thickness: 1px !important;
   text-underline-offset: 3px;
-  text-decoration-color: var(--rx-ink-3) !important;
+  text-decoration-color: color-mix(in srgb, var(--rx-link) 35%, transparent) !important;
   transition: text-decoration-color var(--rx-fast) var(--rx-ease);
 }
 :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co']:hover {
-  text-decoration-color: var(--rx-ink) !important;
+  text-decoration-color: var(--rx-link) !important;
 }
 :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co']::after {
   content: '↗';
@@ -665,19 +682,19 @@ html:not(#rx) :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre
   margin-inline-start: 3px;
   font-size: 0.9em;
   line-height: 1;
-  color: var(--rx-ink-3);
+  color: color-mix(in srgb, var(--rx-link) 70%, transparent);
   text-decoration: none;
   transition: color var(--rx-fast) var(--rx-ease), transform var(--rx-slow) var(--rx-ease);
 }
 :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co']:hover {
-  color: var(--rx-ink) !important;
+  color: var(--rx-link) !important;
 }
 :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co']:hover::after {
-  color: var(--rx-ink);
+  color: var(--rx-link);
   transform: translate(1px, -1px);
 }
 :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='/']:not([href^='/hashtag']):not([href^='/search']) {
-  color: var(--rx-ink) !important;
+  color: var(--rx-link) !important;
   font-weight: 500 !important;
   text-decoration: none !important;
 }
@@ -685,15 +702,17 @@ html:not(#rx) :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre
   text-decoration: underline !important;
   text-decoration-thickness: 1px !important;
   text-underline-offset: 3px;
-  text-decoration-color: var(--rx-line-2) !important;
+  text-decoration-color: color-mix(in srgb, var(--rx-link) 35%, transparent) !important;
 }
 :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a:is([href^='/hashtag'], [href^='/search']) {
-  color: var(--rx-ink-2) !important;
+  color: var(--rx-link) !important;
   text-decoration: none !important;
   font-weight: inherit !important;
 }
 :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a:is([href^='/hashtag'], [href^='/search']):hover {
-  color: var(--rx-ink) !important;
+  color: var(--rx-link) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
 }
 
 /* "…" is pinned to the row's right edge, so the time lines up with "share".
@@ -937,7 +956,7 @@ article[data-rx-unveil] :is([data-testid='tweetText'], [dir='auto'].whitespace-p
   background: var(--rx-line);
 }
 [role='menu'] [data-rx-danger] [dir] {
-  color: #e5484d !important;
+  color: var(--rx-danger) !important;
 }
 [role='menu'] [data-rx-danger] ~ [data-rx-danger] {
   margin-top: 0 !important;
@@ -983,4 +1002,38 @@ html:not(#rx) article[data-rx-pinned][data-rx-signal]:hover [data-rx-time][data-
 /* X's upsell inside a popover ("Upgrade to get verified") goes. */
 [data-rx-popover] a[href*='premium_sign_up'] {
   display: none !important;
+}
+
+/* ── Laura's kit: hand-drawn marks and squircle corners ───────────────────────
+ * The marks themselves (--rx-scribble, --rx-ring, --rx-ink-mark) are defined
+ * with the faces above. A mark draws itself in from left to right, the way the
+ * kit's scribbles and highlighters animate. */
+@keyframes rx-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes rx-draw {
+    from { clip-path: inset(0); }
+    to { clip-path: inset(0); }
+  }
+}
+/* Squircles: the kit's superellipse corners wherever X already rounds a
+ * surface (media, link cards, menus, popovers, dialogs, buttons). Browsers
+ * without corner-shape keep the plain round corners. */
+@supports (corner-shape: superellipse(1.5)) {
+  :is(
+      article :is([data-testid='tweetPhoto'], [data-testid='videoPlayer'], [data-testid='card.wrapper'], .r-1867qdf),
+      [role='menu'],
+      [data-rx-popover],
+      [data-testid='HoverCard'] > div,
+      #layers [aria-modal='true'] [aria-labelledby='modal-header'],
+      [data-slot='xds-button'],
+      [data-testid$='-follow'],
+      [data-testid$='-unfollow'],
+      [data-testid='tweetButtonInline'],
+      [data-testid='tweetButton']
+    ) {
+    corner-shape: superellipse(1.5);
+  }
 }

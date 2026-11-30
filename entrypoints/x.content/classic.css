@@ -307,9 +307,18 @@ html[data-rx-keep] :is(article, [aria-modal='true']) [role='group']:not([aria-ro
 article:hover [role='group'] :is(button, a) > div {
   color: var(--rx-ink-2) !important;
 }
-:is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(button, a):hover > div,
-:is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is([data-testid='unlike'], [data-testid='unretweet'], [data-testid='removeBookmark']) > div {
+:is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(button, a):hover > div {
   color: var(--rx-ink) !important;
+}
+/* Your own likes, reposts and saves in X's colors. */
+:is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='unlike'] > div {
+  color: var(--rx-like) !important;
+}
+:is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='unretweet'] > div {
+  color: var(--rx-repost) !important;
+}
+:is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='removeBookmark'] > div {
+  color: var(--rx-accent) !important;
 }
 :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(button, a) > div:first-child::before {
   content: var(--rx-label, '');
@@ -332,7 +341,7 @@ html:not(#rx) :is(article, [aria-modal='true']) [role='group']:not([aria-roledes
   height: 5px;
   margin-inline-end: 6px;
   border-radius: 50%;
-  background: var(--rx-accent);
+  background: var(--rx-like);
   align-self: center;
 }
 :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='unlike'] > div:first-child::after {
@@ -451,7 +460,7 @@ article[data-rx-focal] a[href*='/status/']:has(time) ~ * {
 /* ── The composer (reply / quote / new post, as a modal) ── */
 #layers [role='dialog'][aria-labelledby='modal-header'],
 #layers [aria-modal='true'] [aria-labelledby='modal-header'] {
-  border-radius: 8px !important;
+  border-radius: 12px !important;
   border: 1px solid var(--rx-line-2) !important;
   box-shadow: var(--rx-shadow) !important;
 }
@@ -2331,10 +2340,10 @@ article [data-testid$='-follow'] [dir],
   transition: color var(--rx-fast) var(--rx-ease);
 }
 [data-testid$='-unfollow']:hover [dir] {
-  color: #e5484d !important;
+  color: var(--rx-danger) !important;
 }
 [data-testid$='-unfollow']:hover {
-  border-color: color-mix(in srgb, #e5484d 40%, transparent) !important;
+  border-color: color-mix(in srgb, var(--rx-danger) 40%, transparent) !important;
   background-color: transparent !important;
 }
 
@@ -3165,26 +3174,27 @@ html[data-rx-route='settings']:not(#rx) section[aria-label='Section details'] a[
 
 /* ── X's accent, painted inline ──
  * Buttons, sliders, switches and radio marks get the account's accent color
- * as an inline style (one of X's six). All of them become ink, with their
- * label in the ground color. The swatches in Display's color picker are
- * the one place those colors are the content, so they are left alone. */
+ * as an inline style (one of X's six). All of them become X's blue (the
+ * palette's accent), with a white label, as on stock X. The swatches in
+ * Display's color picker are the one place those colors are the content, so
+ * they are left alone. */
 :is(main, #layers) [style*='background-color: rgb(29, 155, 240)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='background-color: rgb(255, 212, 0)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='background-color: rgb(249, 24, 128)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='background-color: rgb(120, 86, 255)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='background-color: rgb(255, 122, 0)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='background-color: rgb(0, 186, 124)']:not([aria-label='Color options'] *) {
-  background-color: var(--rx-ink) !important;
+  background-color: var(--rx-accent) !important;
 }
 /* The label inside. It hangs off a mark the script sets (data-rx-accent),
  * never off `[style…]` itself: X rewrites the inline style of every row as
  * you scroll, and a rule of the form `[style…] span` made the browser restyle
  * every span, text box and icon under each of them, every time. */
 #layers [data-rx-accent][data-rx-accent] :is(span, [dir], svg) {
-  color: var(--rx-bg) !important;
+  color: #ffffff !important;
 }
 html[data-rx-route='settings'] main [data-rx-accent][data-rx-accent] :is(span, [dir], svg) {
-  color: var(--rx-bg) !important;
+  color: #ffffff !important;
 }
 :is(main, #layers) [style*='border-color: rgb(29, 155, 240)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='border-color: rgb(255, 212, 0)']:not([aria-label='Color options'] *),
@@ -3192,15 +3202,15 @@ html[data-rx-route='settings'] main [data-rx-accent][data-rx-accent] :is(span, [
 :is(main, #layers) [style*='border-color: rgb(120, 86, 255)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='border-color: rgb(255, 122, 0)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='border-color: rgb(0, 186, 124)']:not([aria-label='Color options'] *) {
-  border-color: var(--rx-ink) !important;
+  border-color: var(--rx-accent) !important;
 }
 :is(main, #layers) [style^='color: rgb(29, 155, 240)']:not([aria-label='Color options'] *),
 :is(main, #layers) [style*='; color: rgb(29, 155, 240)']:not([aria-label='Color options'] *) {
-  color: var(--rx-ink-2) !important;
+  color: var(--rx-accent) !important;
 }
 /* The accent's pale tints (a slider's far side, a switch's track). */
 :is(main, #layers) :is([style*='background-color: rgb(142, 205, 248)'], [style*='background-color: rgb(107, 201, 251)']) {
-  background-color: var(--rx-line-2) !important;
+  background-color: color-mix(in srgb, var(--rx-accent) 40%, transparent) !important;
 }
 
 /* ── Upsells ── */
@@ -3337,15 +3347,15 @@ html[data-rx-route='settings']:not(#rx) section[aria-label='Section details'] > 
 }
 
 /* X's accent as a class (checked boxes, radio marks, progress) on accounts
- * with the default blue: the same ink as the inline case above. */
+ * with the default blue: the same blue as the inline case above. */
 :is(main, #layers) .r-l5o3uw {
-  background-color: var(--rx-ink) !important;
+  background-color: var(--rx-accent) !important;
 }
 :is(main, #layers) .r-l5o3uw svg {
-  color: var(--rx-bg) !important;
+  color: #ffffff !important;
 }
 :is(main, #layers) .r-vhj8yc {
-  border-color: var(--rx-ink) !important;
+  border-color: var(--rx-accent) !important;
 }
 
 /* ── Section headings ──
@@ -6586,4 +6596,85 @@ html[data-rx-links='card']:not(#rx) article [data-testid='card.layoutLarge.media
   inset-inline-end: 16px;
   font: 400 12px/16px var(--rx-sys);
   color: var(--rx-ink-3);
+}
+
+/* ── Icons are back ──────────────────────────────────────────────────────────
+ * The action row shows X's own icons with the count beside each, as on X,
+ * instead of words. This block undoes the collapsed icon, the word labels and
+ * the liked / kept dots set further up (its two ids outrank all of them). */
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(:is(button, a)[data-testid], button[aria-label='Share post']) > div > div:first-child {
+  width: auto !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  align-self: center !important;
+}
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(:is(button, a)[data-testid], button[aria-label='Share post']) > div {
+  align-items: center !important;
+  padding-top: 0 !important;
+  margin-bottom: 0 !important;
+  position: relative;
+  isolation: isolate;
+}
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(button, a) > div:first-child::before,
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(button, a) > div:first-child::after {
+  content: none !important;
+}
+/* Under the pointer, each action takes its color on X. */
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is([data-testid='reply'], [data-testid='bookmark'], [data-testid='removeBookmark'], button[aria-label='Share post']):hover > div {
+  color: var(--rx-accent) !important;
+}
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is([data-testid='retweet'], [data-testid='unretweet']):hover > div {
+  color: var(--rx-repost) !important;
+}
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is([data-testid='like'], [data-testid='unlike']):hover > div {
+  color: var(--rx-like) !important;
+}
+/* Your likes and saves: a highlighter stroke behind the icon and count, in
+ * the action's own color (the kit's InkMark). It draws in only when you have
+ * just pressed it (data-rx-popnow), never as posts load. */
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is([data-testid='unlike'], [data-testid='removeBookmark']) > div:first-child::after {
+  content: '' !important;
+  position: absolute;
+  inset: -2px -6px -2px -5px;
+  rotate: -1.5deg;
+  z-index: -1;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  order: 0;
+  background: color-mix(in srgb, var(--rx-like) var(--rx-ink-strength), transparent) !important;
+  -webkit-mask: var(--rx-ink-mark) center / 100% 100% no-repeat;
+  mask: var(--rx-ink-mark) center / 100% 100% no-repeat;
+  pointer-events: none;
+  animation: none;
+}
+html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='removeBookmark'] > div:first-child::after {
+  background: color-mix(in srgb, var(--rx-accent) var(--rx-ink-strength), transparent) !important;
+}
+html:not(#rx):not(#q) [data-rx-popnow] :is([data-testid='unlike'], [data-testid='removeBookmark']) > div:first-child::after {
+  animation: rx-draw 0.45s ease-out both;
+}
+
+/* The current tab's mark: the kit's pen scribble in X's blue (X's own
+ * underline element, reshaped). */
+html:not(#rx) [data-testid='primaryColumn'] [role='tab'][aria-selected='true'] [dir] > div:last-child {
+  height: 6px !important;
+  min-width: 100% !important;
+  border-radius: 0 !important;
+  background-color: var(--rx-accent) !important;
+  -webkit-mask: var(--rx-scribble) center / 100% 100% no-repeat;
+  mask: var(--rx-scribble) center / 100% 100% no-repeat;
+  animation: rx-draw 0.26s ease-out both;
+}
+/* A liked, reposted or saved count takes its icon's color (the row's counts
+ * are otherwise gray). */
+html:not(#rx):not(#q) main article [role='group'] :is([data-testid='unlike'], [data-testid='unretweet'], [data-testid='removeBookmark']) [data-testid='app-text-transition-container'] span {
+  color: inherit !important;
+}
+/* Air above the row: the words used to bring 7px of their own. */
+html:not(#rx):not(#q) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] {
+  margin: 8px 0 0 !important;
 }
