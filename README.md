@@ -1,12 +1,21 @@
+> [!NOTE]
+> **This is Laura's fork** of [x–minimal](https://github.com/os6/x-minimal) by Cody Collier. It keeps his one quiet column and adds her own touch:
+> - X's own colors: white and lights-out black, X's grays, and its blue, like pink and repost green
+> - X's icons in the action row, with counts beside them
+> - hand-drawn marks from Laura's design kit: a pen scribble under the active tab, a loose ring around the current page in the rail, and a highlighter stroke behind your likes and saves
+> - squircle corners on photos, cards, menus and buttons
+>
+> The screenshots below show the original x–minimal. Report problems with this fork [here](https://github.com/lauragarden/x-minimal/issues).
+
 <p>
   <img src="brand/logo.svg" alt="X–Minimal" width="300">
 </p>
 
-X–Minimal is a Chrome extension that restyles x.com (formerly Twitter) in place: one column, one gutter, words instead of icons, and hairlines instead of boxes.
+X–Minimal is a Chrome extension that restyles x.com (formerly Twitter) in place: one column, one gutter, and hairlines instead of boxes.
 
 It runs only on X's own sites (x.com, pro.x.com and twitter.com), and it asks for one permission, `storage`, to remember your settings. It makes two kinds of request of its own, both to X: it fetches X's translation of a post when you press "translate", and it looks up matching people as you type in the palette (outside tune), using the same lookup X's own search box makes as you type. Dark and light work by setting X's own `night_mode` cookie in your browser. Apart from those requests to X, nothing leaves your browser. The [privacy policy](PRIVACY.md) has the details.
 
-Made by Cody Collier ([@codycollier](https://x.com/codycollier) on X) at [a90.com](https://a90.com). Not affiliated with X Corp.
+Made by Cody Collier ([@codycollier](https://x.com/codycollier) on X) at [a90.com](https://a90.com). This fork is by Laura Thiel ([@lauragarden](https://github.com/lauragarden) on GitHub). Not affiliated with X Corp.
 
 X–Minimal is a personal project, built around how I use X. If it doesn't fit the way you use X, fork it and make it yours.
 
@@ -32,7 +41,7 @@ Open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and
 
 - Layout: one 640px column and a text rail (`home`, `explore`, `notifications`, `chat`, `bookmarks`, `profile`).
 - Type: your system's own sans throughout (San Francisco on a Mac, Segoe UI on Windows). X–Minimal bundles and downloads no fonts. Interface labels are lowercase; names and what people wrote keep their case.
-- Posts: 32px avatars on one gutter and text on another. The action row is a gray line of words and counts (`reply 4 · repost 2 · like 118`), with your own likes and reposts in the accent. Quoted posts are blockquotes with a rule on the left.
+- Posts: 32px avatars on one gutter and text on another. The action row is X's icons with their counts, in gray; your own likes are pink, reposts green and saves blue, and a like or save gets a highlighter stroke behind it. Quoted posts are blockquotes with a rule on the left.
 - Post pages: the opened post is set larger, its date line carries the view count, and replies by the author are tagged. "@grok is this true" and emoji-only replies are folded behind one line you can open.
 - Home: opens on For you (or Following) with the tab bar hidden. In Following, a line marks where you stopped reading.
 - Profiles: name, bio and one lowercase line of facts. Banners are off by default.
@@ -110,9 +119,9 @@ All of these are under `tune` in the rail, or type a few letters of a setting's 
 
 - One 640px column with a 16px gutter. Avatars are 32px, and text starts at 60px on every page.
 - A text rail in place of X's icon sidebar, and no right sidebar.
-- Actions as words (`reply · repost · like · save · share`) with counts beside them.
+- X's icons in the action row, with counts beside them.
 - X Chat, settings, lists, search, notifications, bookmarks, the composer, and the photo and video viewers in the same type and hairlines.
-- X's accent color (buttons, switches, sliders) replaced by ink, and search matches marked in highlighter yellow.
+- X's blue for buttons, switches, sliders and links, and a blue highlighter for search matches and selected text.
 - `x–minimal: on · off` in the palette brings back X's own look at once, as do `⌥⇧R` and the toolbar icon.
 
 ## How it works

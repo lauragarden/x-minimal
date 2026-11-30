@@ -24,13 +24,13 @@ export default defineConfig({
     build: { modulePreload: { polyfill: false }, cssTarget: 'chrome105' },
   }),
   manifest: () => ({
-    name: 'x–minimal: a quiet theme for x / twitter',
-    short_name: 'x–minimal',
-    description: 'restyles x (twitter) as one quiet column in dark or light, with words in place of icons. it collects no data.',
-    homepage_url: 'https://github.com/os6/x-minimal',
+    name: "x–minimal · laura's fork",
+    short_name: "x–minimal (laura)",
+    description: "laura's fork of x–minimal: x (twitter) as one quiet column, in x's own colors and icons with a few hand-drawn marks. it collects no data.",
+    homepage_url: 'https://github.com/lauragarden/x-minimal',
     permissions: ['storage'],
     ...(dev ? { host_permissions: [`${receiver}/*`] } : {}),
-    action: { default_title: 'turn x–minimal on or off (⌥⇧r)' },
+    action: { default_title: "turn x–minimal (laura's fork) on or off (⌥⇧r)" },
     commands: {
       toggle: {
         suggested_key: { default: 'Alt+Shift+R', mac: 'Alt+Shift+R' },

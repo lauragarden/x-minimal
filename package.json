@@ -1,15 +1,18 @@
 {
   "name": "x-minimal",
-  "description": "A quiet theme for x.com in Chrome: one column, one gutter, and words instead of icons.",
+  "description": "Laura's fork of x–minimal: x.com as one quiet column, in X's own colors and icons with a few hand-drawn marks.",
   "private": true,
   "version": "1.0.4",
   "author": "Cody Collier (https://x.com/codycollier)",
-  "homepage": "https://github.com/os6/x-minimal",
+  "contributors": [
+    "Laura Thiel (https://github.com/lauragarden)"
+  ],
+  "homepage": "https://github.com/lauragarden/x-minimal",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/os6/x-minimal.git"
+    "url": "git+https://github.com/lauragarden/x-minimal.git"
   },
-  "bugs": "https://github.com/os6/x-minimal/issues",
+  "bugs": "https://github.com/lauragarden/x-minimal/issues",
   "type": "module",
   "scripts": {
     "dev": "wxt",

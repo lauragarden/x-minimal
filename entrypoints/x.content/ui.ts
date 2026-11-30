@@ -416,7 +416,7 @@ export function mountUi(d: Deps): Ui {
     // many times a day, carries only the mark, which opens tune.
     const about = tuneOnly || input.value.trim().toLowerCase() === 'tune';
     list.insertAdjacentHTML('beforeend', about
-      ? `<div class="foot"><span>x–minimal ${VERSION}</span><a href="/codycollier" data-foot>made by @codycollier</a></div>`
+      ? `<div class="foot"><span>x–minimal ${VERSION} · laura's fork</span><a href="/codycollier" data-foot>original by @codycollier</a></div>`
       : `<div class="foot"><button class="logo" data-tune aria-label="x–minimal: open tune" title="x–minimal">${MARK}</button></div>`);
     list.querySelector('.sel')?.scrollIntoView({ block: 'nearest' });
   }

@@ -22,7 +22,7 @@ const PAGE: Record<string, string> = {
 /** GitHub's "something looks wrong" form for this page, with the page, version and browser filled in. The outline
  * itself goes on the clipboard: it is too long for a link (GitHub's are cut at about 8 KB). */
 export function issueUrl(ctx: Ctx, kind: 'page' | 'popup'): string {
-  let home = 'https://github.com/os6/x-minimal';
+  let home = 'https://github.com/lauragarden/x-minimal';
   let version = '?';
   try {
     const m = browser.runtime.getManifest();

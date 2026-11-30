@@ -34,4 +34,4 @@ X–Minimal asks for one permission, `storage`, to keep your settings. Its conte
 
 ## Changes and contact
 
-If this policy changes, the new version will be posted here with a new date. Questions go to [GitHub issues](https://github.com/os6/x-minimal/issues) or to [@codycollier](https://x.com/codycollier) on X.
+If this policy changes, the new version will be posted here with a new date. Questions go to [GitHub issues](https://github.com/lauragarden/x-minimal/issues) or to [@codycollier](https://x.com/codycollier) on X.
