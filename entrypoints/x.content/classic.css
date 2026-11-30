@@ -6602,11 +6602,18 @@ html[data-rx-links='card']:not(#rx) article [data-testid='card.layoutLarge.media
  * The action row shows X's own icons with the count beside each, as on X,
  * instead of words. This block undoes the collapsed icon, the word labels and
  * the liked / kept dots set further up (its two ids outrank all of them). */
+/* The icon is the button's first child. Bookmark and share have no count, so
+ * their icon is the last child as well, and the rules that hide an empty or
+ * hidden count (`> div > div:last-child`: data-rx-n0, counts off / hover)
+ * hid the icon with it. The icon always shows. */
 html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(:is(button, a)[data-testid], button[aria-label='Share post']) > div > div:first-child {
+  display: flex !important;
   width: auto !important;
   min-width: 0 !important;
+  max-width: none !important;
   overflow: visible !important;
   opacity: 1 !important;
+  visibility: visible !important;
   align-self: center !important;
 }
 html:not(#rx):not(#q) :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) :is(:is(button, a)[data-testid], button[aria-label='Share post']) > div {
