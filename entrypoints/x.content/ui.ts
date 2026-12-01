@@ -195,6 +195,8 @@ export function mountUi(d: Deps): Ui {
       ...(me
         ? [
             ...(d.settings().railLists ? [{ label: 'lists', path: `/${me}/lists` }] : []),
+            // X's account analytics (Premium), and a post's own analytics page.
+            { label: 'analytics', path: '/i/account_analytics', also: /^\/i\/account_analytics(\/|$)|\/status\/\d+\/analytics\/?$/ },
             { label: 'profile', path: `/${me}` },
           ]
         : []),
